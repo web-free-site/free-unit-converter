@@ -85,7 +85,7 @@ PAGES = [
         "category": None,
         "title": "Free Unit Converter — 17 categories, 200+ units, instant & private",
         "description": "Convert length, mass, temperature, volume, area, speed and more. Free Unit Converter runs entirely in your browser — no signup, works offline.",
-        "h1": "Free Unit Converter",
+        "h1": "Free Unit Converter — Convert Length, Weight, Temperature & More Online",
         "intro": "Instant, bidirectional conversions across 17 categories and 200+ units. Everything runs client-side in your browser.",
         "faq_extra": [],
     },
@@ -238,6 +238,43 @@ PAGES = [
     },
 ]
 
+LEGACY_FAQS = [
+    ("Is Free Unit Converter really free?", "Yes. Conversions run in your browser with no account and no paid API."),
+    ("Does it work offline?", "After the page loads once, unit math works without a network connection."),
+    (
+        "How accurate are conversions?",
+        "Linear units use definition-based factors to a base unit; temperature uses exact scale formulas.",
+    ),
+    ("Is my input sent to a server?", "No. Values never leave your device for conversion."),
+    (
+        "What categories are supported?",
+        "17 categories including distance, mass, temperature, volume, area, speed, pressure, power, and custom factors.",
+    ),
+]
+
+HOMEPAGE_FAQS = [
+    (
+        "What is Free Unit Converter?",
+        "Free Unit Converter is a browser-based tool that turns a value in one unit into the equivalent in another—length, mass, temperature, volume, and more—with instant two-way results. You pick a category, choose input and output units, and type a number; the math runs locally in your browser with no sign-up.",
+    ),
+    (
+        "Which unit categories does the tool support?",
+        "The converter includes 17 tabs: Acceleration, Angle, Area, Density, Distance (length), Flow, Force, Light, Mass, Power, Pressure, Speed, Temperature, Time, Volume, Volume (dry), and Custom for your own factors. Together they cover more than 200 named units.",
+    ),
+    (
+        "How do I convert a value step by step?",
+        "Open a category tab, click the unit you have in the Input list and the unit you want in the Output list, then type in either numeric field. The other field updates immediately. Use the Swap control to reverse units and values, and change Precision in the toolbar if you need fewer or more digits.",
+    ),
+    (
+        "Is my data private?",
+        "Yes. Conversion numbers are processed only in your browser; they are not uploaded for the calculation itself. The site is free to use without creating an account. Like many free websites, it may load analytics or advertising scripts under their own policies.",
+    ),
+    (
+        "How accurate are results and how does rounding work?",
+        "Most units convert through standard definition-based ratios to a base unit (for example meters for Distance). Temperature uses exact scale formulas, including negative Celsius and Fahrenheit. You can show 4 to 12 significant digits; pick fewer digits for everyday estimates and more when you need a finer display.",
+    ),
+]
+
 
 def banner_iframe(key: str, w: int, h: int, src: str, slot_id: str) -> str:
     return textwrap.dedent(
@@ -324,14 +361,82 @@ def json_ld_webapp(path: str, title: str, description: str) -> str:
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
 
 
-def json_ld_faq() -> str:
-    faqs = [
-        ("Is Free Unit Converter really free?", "Yes. Conversions run in your browser with no account and no paid API."),
-        ("Does it work offline?", "After the page loads once, unit math works without a network connection."),
-        ("How accurate are conversions?", "Linear units use definition-based factors to a base unit; temperature uses exact scale formulas."),
-        ("Is my input sent to a server?", "No. Values never leave your device for conversion."),
-        ("What categories are supported?", "17 categories including distance, mass, temperature, volume, area, speed, pressure, power, and custom factors."),
-    ]
+def faq_section_html(faqs: list[tuple[str, str]], section_class: str = "home-faq") -> str:
+    items = "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in faqs)
+    return f"""
+<section class="prose {section_class}" aria-labelledby="home-faq-title">
+  <h2 id="home-faq-title">Frequently asked questions</h2>
+  {items}
+</section>
+""".strip()
+
+
+def homepage_seo_guide_html() -> str:
+    return """
+<article class="prose seo-guide" aria-labelledby="seo-guide-title">
+  <h2 id="seo-guide-title">Online unit conversion guide</h2>
+  <p>Free Unit Converter helps you translate measurements between unit systems quickly and accurately. Whether you are checking a recipe, reading a foreign road sign, comparing product specs, or doing homework, the tool focuses on one job: show the equivalent value in the unit you understand, without extra steps or paid features.</p>
+
+  <h3>What this converter does</h3>
+  <p>Each category handles one physical quantity. Distance converts meters, feet, miles, and similar length units; Mass covers kilograms, pounds, ounces, and stones; Temperature moves between Celsius, Fahrenheit, Kelvin, and other scales using fixed formulas rather than simple ratios. Volume, Area, Speed, Time, Pressure, Power, Force, Density, Flow, Acceleration, Angle, and Light each have their own unit lists grounded in a shared base unit for that quantity.</p>
+  <p>Conversion is <strong>bidirectional</strong>: type on the Input side or the Output side and the other field follows. That matters when you already know the target (for example “I need exactly 2 gallons”) and want to see how many liters that is. A one-click <strong>Swap</strong> exchanges both the selected units and the values, which is handy when you reverse a calculation.</p>
+
+  <h3>Categories supported in this tool</h3>
+  <p>The tab bar lists every category built into the converter. Use this list as the authoritative set—there is no separate “data storage” or digital-information tab on this site.</p>
+  <ul>
+    <li><strong>Distance</strong> — length and travel measurements (millimeters through miles, nautical miles, astronomical units, and more).</li>
+    <li><strong>Mass</strong> — everyday and scientific mass units (grams, kilograms, pounds, ounces, tons).</li>
+    <li><strong>Temperature</strong> — Celsius, Fahrenheit, Kelvin, Rankine, Réaumur, and related scales.</li>
+    <li><strong>Volume</strong> — liquid measures such as liters, milliliters, US and UK gallons, cups, and fluid ounces.</li>
+    <li><strong>Volume (dry)</strong> — dry capacity units where they differ from liquid volume.</li>
+    <li><strong>Area</strong> — square meters, square feet, acres, hectares, and comparable units.</li>
+    <li><strong>Speed</strong> — miles per hour, kilometers per hour, meters per second, knots, Mach, and others.</li>
+    <li><strong>Time</strong> — seconds through years and common subdivisions.</li>
+    <li><strong>Pressure, Power, Force, Density, Flow, Acceleration, Angle, Light</strong> — engineering and science units within each tab.</li>
+    <li><strong>Custom</strong> — define <code>1 unit A = factor × unit B</code> for proprietary or one-off conversions.</li>
+  </ul>
+  <p>Dedicated shortcut pages exist for common tasks (for example <a href="/length/">length</a>, <a href="/mass/">mass</a>, <a href="/temperature/">temperature</a>, and <a href="/volume/">volume</a>), but the full tab set is always available on the homepage.</p>
+
+  <h3>How to use the converter</h3>
+  <ol>
+    <li><strong>Choose a category</strong> by clicking a tab (Distance, Mass, Temperature, etc.).</li>
+    <li><strong>Select units</strong> in the left list (Input) and right list (Output). Scroll each list to find the symbol you need.</li>
+    <li><strong>Enter a number</strong> in Input or Output. The opposite field updates as you type.</li>
+    <li><strong>Swap</strong> if you want to exchange units and values without retyping.</li>
+    <li><strong>Set precision</strong> from 4 to 12 significant digits in the toolbar, or clear fields with <strong>Clear</strong>.</li>
+    <li>For <strong>Custom</strong>, name your two units, set the factor between them, then use the numeric fields as usual.</li>
+  </ol>
+  <p>For a short walkthrough with screenshots of the layout, see the <a href="/how-to/">how-to page</a>.</p>
+
+  <h3>Common conversions with worked examples</h3>
+  <p>These examples use the same factors the tool applies internally (your on-screen digits may round depending on the precision setting).</p>
+  <p><strong>Centimeters to inches.</strong> By definition, 1 inch equals 2.54 centimeters. To convert 10 cm to inches: 10 ÷ 2.54 ≈ 3.937 inches. In the Distance tab, choose centimeters as Input and inches as Output, then type 10.</p>
+  <p><strong>Kilograms to pounds.</strong> One kilogram is about 2.204 622 62 pounds (international avoirdupois pound). Five kilograms: 5 × 2.204 622 62 ≈ 11.023 pounds. Use the Mass tab with kg and lb selected.</p>
+  <p><strong>Celsius to Fahrenheit.</strong> The formula is °F = (°C × 9/5) + 32. Twenty-five degrees Celsius: (25 × 9/5) + 32 = 77 °F. Water freezes at 0 °C (32 °F) and boils at 100 °C (212 °F). Negative winter temperatures convert correctly because the relationship is linear, not a ratio.</p>
+  <p><strong>Liters to US gallons.</strong> One US liquid gallon is 3.785 411 784 liters. Four liters: 4 ÷ 3.785 411 784 ≈ 1.057 US gallons. Pick liters and US gallons in the Volume tab—note that imperial (UK) gallons differ slightly.</p>
+  <p><strong>Kilometers to miles.</strong> One mile is 1.609 344 kilometers. A 10 km run: 10 ÷ 1.609 344 ≈ 6.214 miles. Distance units include both metric and US customary names.</p>
+
+  <h3>Metric, imperial, and US customary units</h3>
+  <p><strong>Metric (SI)</strong> units—meters, kilograms, liters, Celsius in everyday use—are tied to decimal multiples and shared worldwide in science and trade. <strong>Imperial and US customary</strong> units—feet, miles, pounds, Fahrenheit, US fluid ounces—remain common in the United States and in older UK contexts. The converter does not judge which system is “right”; it applies published conversion factors so you can move between systems consistently.</p>
+  <p>Watch for homographs: a US gallon is smaller than an imperial gallon; a “ton” may mean a metric tonne or a US short ton depending on the unit label in the list. Always match the unit name shown in the tool to the document you are reading.</p>
+
+  <h3>Precision, rounding, and significant digits</h3>
+  <p>The default display uses up to ten significant digits. That is more than most cooking or travel tasks need, but it avoids surprising truncation when you chain mental checks. Lower the precision to four or six digits for cleaner output; raise it when you want to copy a longer intermediate value into a spreadsheet.</p>
+  <p>Remember that <strong>display rounding</strong> is not uncertainty in the underlying standard. If two sources disagree in the last decimal place, compare using the same unit names and check whether one source rounded early.</p>
+
+  <h3>Privacy and how the page runs</h3>
+  <p>Unit math executes in your browser with JavaScript. The numbers you type for conversion are not sent to a server to obtain the result, and you do not need to create an account. After the page assets load once, you can often keep converting offline on the same tab. For critical engineering, medical, or legal measurements, verify with an independent source—the tool is a convenient reference, not a certified calibration service.</p>
+</article>
+""".strip()
+
+
+def homepage_seo_sections() -> str:
+    return homepage_seo_guide_html() + "\n" + faq_section_html(HOMEPAGE_FAQS)
+
+
+def json_ld_faq(faqs: list[tuple[str, str]] | None = None) -> str:
+    if faqs is None:
+        faqs = LEGACY_FAQS
     data = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -575,9 +680,9 @@ def fix_render_page(page: dict) -> str:
 
     header_title = "Free Unit Converter" if lang == "en" else "Convertisseur d'unités gratuit"
 
-    if path == "faq/index.html":
-        ld_extra = json_ld_faq()
-    elif path in ("index.html", "fr/index.html"):
+    if path == "index.html":
+        ld_extra = json_ld_faq(HOMEPAGE_FAQS)
+    elif path in ("faq/index.html", "fr/index.html"):
         ld_extra = json_ld_faq()
     else:
         ld_extra = ""
@@ -588,6 +693,8 @@ def fix_render_page(page: dict) -> str:
     else:
         intro = page.get("intro", "")
         main_body = f"<h1 class='page-title'>{h1}</h1><p class='lede'>{intro}</p>{converter_shell(lang, fr_ui)}"
+        if path == "index.html" and lang == "en":
+            main_body += homepage_seo_sections()
         show_converter = True
 
     u = ADS_JSON["units"]
